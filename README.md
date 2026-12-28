@@ -37,6 +37,8 @@ Open <http://localhost:8000>.
 3. Save a screenshot as `docs/img/cards/<id>.jpg`.
 4. Update the number of projects in the `og` headline points, then run both commands above.
 
-## Trademarks
+## License
 
-Product names, logos and trademarks belong to their owners. Fonts are listed in `docs/third-party-notices.txt`.
+Released under the [MIT License](LICENSE).
+
+The license does not cover what belongs to others: product names, logos, trademarks and the characters drawn on the shelf remain with their owners, and the fonts keep their own licenses, listed in `docs/third-party-notices.txt`.

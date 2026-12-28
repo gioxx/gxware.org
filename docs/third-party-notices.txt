@@ -1,5 +1,8 @@
 Third-party notices for gxware.org
 
+The website is released under the MIT license:
+https://github.com/gioxx/gxware.org/blob/main/LICENSE
+
 This website serves two typefaces from its own server: Tektur (logo) and
 Ubuntu (text). Both are Latin subsets of the original fonts.
 
