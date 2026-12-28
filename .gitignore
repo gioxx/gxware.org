@@ -1,0 +1,6 @@
+mockups/
+.DS_Store
+.claude/
+.tokensave
+.superpowers/
+node_modules/
