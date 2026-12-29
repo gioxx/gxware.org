@@ -1,7 +1,7 @@
 // Builds docs/index.html (English) and docs/it/index.html (Italian).
 // Usage: node build.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { projects, text } from './src/content.mjs';
+import { projects, text, upcoming } from './src/content.mjs';
 import { scenes } from './src/scenes.mjs';
 
 const site = 'https://gxware.org';
@@ -45,16 +45,17 @@ function head(lang, t, root) {
   ].join('\n');
 }
 
+const deck = [...projects, ...upcoming];
 const link = (p, lang) => typeof p.url === 'string' ? p.url : p.url[lang];
 
 function card(p, i, lang, t, root) {
-  const c = p[lang], a = i - (projects.length - 1) / 2;
-  return `<li style="--a:${a};--b:${Math.abs(a)};--k:${p.frame};--p:${p.paper}"><button class="card" aria-label="${attr(c.name)}"><span class="face front"><span class="nm">${c.name}</span>`
+  const c = p[lang], a = i - (deck.length - 1) / 2, soon = i >= projects.length;
+  return `<li${p.hot ? ' class="hot"' : soon ? ' class="soon"' : ''} style="--a:${a};--b:${Math.abs(a)};--k:${p.frame};--p:${p.paper}"><button class="card" aria-label="${attr(c.name)}"><span class="face front"><span class="nm">${c.name}</span>${p.hot ? `<span class="tag">${t.hot}</span>` : ''}`
     + `<svg class="art" viewBox="0 4 320 192" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scenes[p.id]}</svg>`
-    + `<span class="type"><span>${c.type}</span><span>${p.licence}</span></span>`
+    + `<span class="type"><span>${c.type}</span><span>${p.licence ?? ''}</span></span>`
     + `<span class="txt">${c.a.map(([b, s]) => `<span><b>${b}.</b> ${s}</span>`).join('')}<span class="riv"><b>${t.beats}</b> ${c.beats}.</span></span>`
-    + `<span class="need"><span>${t.needs} ${c.needs}</span><span>${i + 1}/${projects.length}</span></span><span class="shine"></span></span>`
-    + `<span class="face back"><img src="${root}img/cards/${p.id}.jpg" alt="" width="640" loading="lazy" draggable="false"></span></button></li>`;
+    + `<span class="need"><span>${t.needs} ${c.needs}</span><span class="num">${String(i + 1).padStart(3, '0')}/${soon ? '???' : String(projects.length).padStart(3, '0')}</span></span><span class="shine"></span></span>`
+    + `<span class="face back">${soon ? '' : `<img src="${root}img/cards/${p.id}.jpg" alt="" width="640" loading="lazy" draggable="false">`}</span></button></li>`;
 }
 
 for (const lang of ['en', 'it']) {
@@ -66,8 +67,8 @@ for (const lang of ['en', 'it']) {
     otherhref: root + text[t.other].path.slice(1),
     'ui.deal': t.ui.deal, 'ui.go': t.ui.go, 'ui.flip': t.ui.flip,
     ui: JSON.stringify(t.ui),
-    data: JSON.stringify(projects.map(p => ({ n: p[lang].name, u: link(p, lang), c: p.table, g: p.gallery ? 1 : 0 }))),
-    cards: projects.map((p, i) => card(p, i, lang, t, root)).join('\n'),
+    data: JSON.stringify(deck.map(p => ({ n: p[lang].name, u: link(p, lang), c: p.table, ...(p.gallery && { g: 1 }), ...(p.hot && { hot: 1 }), ...(upcoming.includes(p) && { s: 1 }) }))),
+    cards: deck.map((p, i) => card(p, i, lang, t, root)).join('\n'),
     links: projects.map(p => `<li><a href="${link(p, lang)}">${p[lang].name}</a></li>`).join(''),
     aboutText: paragraphs(t.aboutText), legal: paragraphs(t.legal),
   };

@@ -6,6 +6,10 @@ const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,C=(x,y,r,f,o=1)=>`<circl
  mail=(x,y,r,a,b,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><rect x="-17" y="-11" width="34" height="22" rx="2" fill="${a}"/><path d="M-17-10 0 4 17-10" fill="none" stroke="${b}" stroke-width="2.5"/></g>`;
 const box=(x,y,w,h,a,b)=>R(x,y,w,h,a,2)+R(x,y,w,h*.28,b,2)+R(x+w*.4,y,w*.2,h*.28,a);
 export const scenes = {
+// an empty sleeve: the outline of a card not drawn yet
+soon:sky('#2a3160','#4a5699','soon')+C(60,48,2,'#fff',.6)+C(262,60,2.5,'#fff',.6)+C(248,150,2,'#fff',.5)+C(82,146,2.5,'#fff',.5)
+ +`<rect x="116" y="38" width="88" height="124" rx="9" fill="#fff" fill-opacity=".07" stroke="#cdd5f2" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="round"/>`
+ +L('M142 84q0-19 18-19t18 18q0 11-18 19v10','#ffd35c',9,'stroke-linejoin="round"')+C(160,131,6,'#ffd35c'),
 // a mountain tunnel above the clouds
 tikkamasala:sky('#7a2450','#ffb457',1)+C(236,74,30,'#ffe9a8')+C(236,74,46,'#ffe9a8',.25)+P('M0 140 52 82l34 34 40-62 58 74 44-40 92 62v60H0Z','#b2432f')+P('M126 54 108 82l14-5 9 8 9-9 8 2Z','#ffe3c0')
  +P('M40 200 98 104q30-34 68 0l64 96Z','#5b1d3c')+P('M100 200v-42a32 32 0 0 1 64 0v42Z','#ffcf6b')+P('M108 200v-40a24 24 0 0 1 48 0v40Z','#2b0f28')+P('M126 170h12l22 30h-56Z','#ffcf6b')+L('M132 174v5m0 6v8','#2b0f28',2.5)
