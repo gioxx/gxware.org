@@ -25,19 +25,19 @@ function social(lang) {
 html{overflow:hidden}*{animation:none!important;transition:none!important}
 :root{--w:178px;--big:1.2;--shift:292px}
 .stage{width:1200px;height:630px;min-height:0}
-.scene,.fan{transform:translateX(var(--shift))}
-header,.deck,.all,.say,.row,footer,.toys,.far,.far2,.rack,.scene:not(.nerd){display:none!important}
+.scene,.fan,.pcb{transform:translateX(var(--shift))}
+header,.deck,.say,.row,footer,.toys,.far,.far2,.rack,.scene:not(.nerd){display:none!important}
 .og{position:absolute;inset:44px auto 40px 56px;width:480px;z-index:9;display:flex;flex-direction:column}
 .og .logo{font-size:44px}.og h2{font:700 54px/1.12 Ubuntu,sans-serif;margin:auto 0 26px;letter-spacing:-.015em}.og h2 span{color:#ffd35c;display:block}
-.og ul{list-style:none;padding:0;font:400 23px/1.3 Ubuntu,sans-serif}.og li+li{margin-top:13px}.og li{padding-left:28px;position:relative}
+.og ul{list-style:none;padding:0 0 44px;font:400 23px/1.3 Ubuntu,sans-serif}.og li+li{margin-top:13px}.og li{padding-left:28px;position:relative}
 .og li::before{content:"";position:absolute;left:0;top:.33em;width:11px;height:15px;border-radius:2px;background:#ffd35c;rotate:12deg}
 .og p{font:500 25px/1 Ubuntu,sans-serif;margin-top:auto}</style>`;
   const panel = `<div class="og"><span class="logo">GxWare</span><h2>${t.og.headline}<span>${t.og.accent}</span></h2><ul>${t.og.points.map(p => `<li>${p}</li>`).join('')}</ul><p>gxware.org${lang === 'it' ? '/it' : ''}</p></div>`;
-  // five cards in hand, Tikka Masala in front
-  const pose = `hand=[0,1,3,4,7];pick(3);pile();document.body.style.setProperty('--gx','72%');`;
+  // five cards in hand, the highlighted one in front
+  const pose = `hand=[0,3,H,6,7];pick(H);pile();document.body.style.setProperty('--gx','72%');`;
   let html = readFileSync(join(docs, t.path, 'index.html'), 'utf8');
   html = html.replace('<head>', `<head><base href="${pathToFileURL(join(docs, t.path, 'x')).href}">`).replace('</head>', css + '</head>').replace('<div class="stage">', '<div class="stage">' + panel);
-  html = html.replace('if(!calm)setTimeout(roll,2500);', pose);
+  html = html.replace('/* ready */', pose);
   return shoot(`img/${t.image}`, html, 1200, 630);
 }
 

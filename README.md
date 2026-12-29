@@ -1,6 +1,6 @@
 # gxware.org
 
-The home page of [gxware.org](https://gxware.org): every project with its own `*.gxware.org` site, as a deck of cards the visitor deals.
+The home page of [gxware.org](https://gxware.org): every project with its own `*.gxware.org` site, as a pack of collectible cards the visitor opens.
 
 The site is static, in English (`/`) and Italian (`/it/`), and is served by GitHub Pages from `docs/`. It has no dependencies: the build needs only Node.js.
 
@@ -35,7 +35,12 @@ Open <http://localhost:8000>.
 1. Add an entry to `projects` in `src/content.mjs`, with both languages.
 2. Draw its 320×200 scene in `src/scenes.mjs`, under the same `id`.
 3. Save a screenshot as `docs/img/cards/<id>.jpg`.
-4. Update the number of projects in the `og` headline points, then run both commands above.
+4. Update the number of projects in the `og` headline points, in `pack` and in `say`, then run both commands above.
+
+## Highlight or announce a card
+
+- `hot: true` on a project gives its card the gold foil and the "New" tag, and shows it first when the pack opens. Use it on one project.
+- `upcoming` in `src/content.mjs` holds the cards still to come: no site, no screenshot. Their scene is `soon` in `src/scenes.mjs`.
 
 ## License
 
